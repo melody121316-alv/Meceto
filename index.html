@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#edf7fc">
+
+    <title>Meceto</title>
+
+    <link rel="manifest"
+          href="./manifest.json">
+
+    <link rel="apple-touch-icon"
+          href="./assets/icons/icon-180.png">
+
+    <link rel="icon"
+          type="image/png"
+          href="./assets/icons/icon-192.png">
+
+    <link rel="stylesheet"
+          href="style.css?v=0.9.1">
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <img
+            src="assets/illustrations/logo.png"
+            alt="Meceto"
+            class="logo-principal"
+        >
+
+        <p>Comprender lo que siento.</p>
+
+        <span>Versión 0.9.1</span>
+
+    </header>
+
+
+    <!-- =====================================
+         PANTALLA DE INICIO
+    ====================================== -->
+
+    <main id="pantalla-inicio">
+
+        <section>
+
+            <h2>¿Cómo te sientes hoy?</h2>
+
+            <p>Puedes seleccionar varias emociones.</p>
+
+            <div id="emociones"></div>
+
+        </section>
+
+
+        <section>
+
+            <h2>¿Cómo estuvo tu día?</h2>
+
+            <div id="escalas"></div>
+
+        </section>
+
+
+        <section>
+
+            <h2>¿Qué influyó en tus emociones?</h2>
+
+            <div id="factores"></div>
+
+        </section>
+
+
+        <!-- ESPACIO PERSONAL -->
+
+        <section>
+
+            <h2>Tu espacio personal</h2>
+
+            <textarea
+                id="diario"
+                rows="6"
+                placeholder="Escribe lo que quieras expresar hoy..."
+            ></textarea>
+
+            <button
+                id="analizar-diario"
+                type="button"
+                class="boton-ia">
+
+                ✨ Analizar mi texto
+
+            </button>
+
+
+            <!-- RESULTADO DE INTELIGENCIA ARTIFICIAL -->
+
+            <div
+                id="resultado-ia"
+                class="resultado-ia"
+                aria-live="polite"
+                hidden>
+
+                <h3>Sugerencias de Meceto</h3>
+
+                <h4>Tu registro emocional</h4>
+
+                <p id="contexto-ia"
+                   class="aviso-ia"></p>
+
+
+                <h4>Interpretación del texto</h4>
+
+                <p class="ia-subtitulo">
+
+                    Posibles emociones
+
+                </p>
+
+                <div
+                    id="emociones-ia"
+                    class="etiquetas-ia">
+                </div>
+
+                <p class="ia-subtitulo">
+
+                    Posibles factores
+
+                </p>
+
+                <div
+                    id="factores-ia"
+                    class="etiquetas-ia">
+                </div>
+
+
+                <h4>Aprendizaje personalizado</h4>
+
+                <div
+                    id="aprendizaje-ia"
+                    class="etiquetas-ia">
+                </div>
+
+                <p class="aviso-ia">
+
+                    Estas sugerencias son orientativas.
+                    Puedes confirmarlas o corregirlas
+                    mediante tus selecciones.
+
+                </p>
+
+            </div>
+
+
+            <!-- CONSENTIMIENTO DE APRENDIZAJE -->
+
+            <div class="consentimiento-ia">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="permitir-aprendizaje">
+
+                    Permitir que Meceto aprenda de este
+                    texto y de las emociones y factores
+                    que seleccioné.
+
+                </label>
+
+                <p class="aviso-ia">
+
+                    El aprendizaje es opcional y se guarda
+                    en este dispositivo.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <button id="guardar" type="button">
+
+            Guardar mi registro
+
+        </button>
+
+        <p id="mensaje" role="status"></p>
+
+    </main>
+
+
+    <!-- =====================================
+         PANTALLA DE HISTORIAL
+    ====================================== -->
+
+    <main id="pantalla-historial" hidden>
+
+        <section>
+
+            <h2>Mi historial emocional</h2>
+
+            <div class="calendario-cabecera">
+
+                <button
+                    id="mes-anterior"
+                    type="button"
+                    aria-label="Mes anterior">
+
+                    &#10094;
+
+                </button>
+
+                <h3 id="mes-actual"></h3>
+
+                <button
+                    id="mes-siguiente"
+                    type="button"
+                    aria-label="Mes siguiente">
+
+                    &#10095;
+
+                </button>
+
+            </div>
+
+            <div class="dias-semana">
+
+                <span>L</span>
+                <span>M</span>
+                <span>M</span>
+                <span>J</span>
+                <span>V</span>
+                <span>S</span>
+                <span>D</span>
+
+            </div>
+
+            <div id="calendario"></div>
+
+            <p class="leyenda-calendario">
+
+                Los días resaltados contienen registros.
+
+            </p>
+
+        </section>
+
+        <h2 id="fecha-seleccionada"></h2>
+
+        <div id="lista-registros"></div>
+
+    </main>
+
+
+    <!-- =====================================
+         PANTALLA DE RESULTADOS
+    ====================================== -->
+
+    <main id="pantalla-resultados" hidden>
+
+        <section>
+
+            <h2>Mis resultados</h2>
+
+            <label for="periodo-resultados">
+
+                Periodo del informe
+
+            </label>
+
+            <select id="periodo-resultados">
+
+                <option value="semana">
+                    Semanal
+                </option>
+
+                <option value="mes" selected>
+                    Mensual
+                </option>
+
+                <option value="anio">
+                    Anual
+                </option>
+
+            </select>
+
+            <label for="fecha-resultados">
+
+                Seleccionar fecha de referencia
+
+            </label>
+
+            <input
+                type="date"
+                id="fecha-resultados">
+
+            <h3 id="titulo-periodo"></h3>
+
+            <input
+    type="checkbox"
+    id="modo-demo"
+    hidden
+    disabled
+>
+
+        </section>
+
+
+        <!-- RESUMEN EMOCIONAL -->
+
+        <section>
+
+            <h2>Resumen emocional</h2>
+
+            <div id="resumen-resultados"></div>
+
+        </section>
+
+
+        <!-- FRECUENCIA DE EMOCIONES -->
+
+        <section>
+
+            <h2>Frecuencia de emociones</h2>
+
+            <div id="frecuencia-emociones"></div>
+
+        </section>
+
+
+        <!-- GRÁFICO DE EVOLUCIÓN -->
+
+        <section>
+
+            <h2>Evolución emocional</h2>
+
+            <div class="leyenda-grafico">
+
+                <span>
+
+                    <i class="color-energia"></i>
+
+                    Energía mental
+
+                </span>
+
+                <span>
+
+                    <i class="color-energia"
+                       style="background: #9C7AC8;"></i>
+
+                    Energía física
+
+                </span>
+
+                <span>
+
+                    <i class="color-estres"></i>
+
+                    Estrés
+
+                </span>
+
+                <span>
+
+                    <i class="color-disfrute"></i>
+
+                    Disfrute
+
+                </span>
+
+            </div>
+
+            <div class="contenedor-grafico">
+
+                <canvas
+                    id="grafico-evolucion"
+                    width="850"
+                    height="320"
+                    role="img"
+                    aria-label="Gráfico de evolución de energía mental, energía física, estrés y disfrute">
+                </canvas>
+
+            </div>
+
+            <p id="mensaje-grafico"></p>
+
+        </section>
+
+
+        <!-- DÍAS DESTACADOS -->
+
+        <section>
+
+            <h2>Días destacados</h2>
+
+            <div id="dias-destacados"></div>
+
+        </section>
+
+
+        <!-- FACTORES EMOCIONALES -->
+
+        <section>
+
+            <h2>Factores asociados a tus emociones</h2>
+
+            <div id="analisis-factores"></div>
+
+        </section>
+
+
+        <!-- PATRONES EMOCIONALES -->
+
+        <section>
+
+            <h2>Cambios emocionales observados</h2>
+
+            <div id="patrones-emocionales"></div>
+
+        </section>
+
+
+        <!-- PREGUNTAS DE REFLEXIÓN -->
+
+        <section>
+
+            <h2>Un momento para reflexionar</h2>
+
+            <div id="preguntas-reflexion"></div>
+
+        </section>
+
+        <p id="aviso-resultados" role="status"></p>
+
+    </main>
+
+
+    <!-- =====================================
+         PANTALLA DE AJUSTES
+    ====================================== -->
+
+    <main id="pantalla-ajustes" hidden>
+
+
+        <!-- APRENDIZAJE PERSONALIZADO -->
+
+        <section>
+
+            <h2>Aprendizaje de Meceto</h2>
+
+            <div class="estadisticas-aprendizaje">
+
+                <div class="dato-aprendizaje">
+
+                    <span>Ejemplos aprendidos</span>
+
+                    <strong id="total-aprendizaje">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="dato-aprendizaje">
+
+                    <span>Espacio utilizado</span>
+
+                    <strong id="peso-aprendizaje">
+                        0 B
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p class="aviso-ia">
+
+                Meceto combina un modelo general de
+                inteligencia artificial con los ejemplos
+                que autorizas guardar en este dispositivo.
+
+            </p>
+
+            <button
+                type="button"
+                id="borrar-aprendizaje"
+                class="boton-borrar-ia">
+
+                Borrar aprendizaje personalizado
+
+            </button>
+
+            <p class="aviso-ia">
+
+                Eliminar el aprendizaje no eliminará
+                tus registros emocionales ni el modelo
+                general de Meceto.
+
+            </p>
+
+        </section>
+
+
+        <!-- INFORMACIÓN DE ALMACENAMIENTO -->
+
+        <section>
+
+            <h2>Mi almacenamiento</h2>
+
+            <div class="ajustes-estadisticas">
+
+                <div class="dato-ajustes">
+
+                    <span>Registros guardados</span>
+
+                    <strong id="total-registros">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="dato-ajustes">
+
+                    <span>Días registrados</span>
+
+                    <strong id="total-dias">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="dato-ajustes">
+
+                    <span>Tamaño de los registros</span>
+
+                    <strong id="peso-registros">
+                        0 KB
+                    </strong>
+
+                </div>
+
+                <div class="dato-ajustes">
+
+                    <span>Primer registro</span>
+
+                    <strong id="primer-registro">
+                        Sin datos
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p id="ultimo-registro"></p>
+
+            <p id="estado-almacenamiento"></p>
+
+            <button
+                id="solicitar-persistencia"
+                class="boton-ajustes"
+                type="button">
+
+                Solicitar almacenamiento persistente
+
+            </button>
+
+            <p id="mensaje-ajustes" role="status"></p>
+
+        </section>
+
+
+        <!-- COPIAS DE SEGURIDAD -->
+
+        <section>
+
+            <h2>Copias de seguridad</h2>
+
+            <p>
+
+                Crea una copia cifrada de tus registros
+                y de tu aprendizaje personalizado para
+                recuperarlos en otro dispositivo.
+
+            </p>
+
+            <label for="clave-respaldo">
+
+                Contraseña del archivo de respaldo
+
+            </label>
+
+            <input
+                type="password"
+                id="clave-respaldo"
+                autocomplete="off"
+                placeholder="Mínimo 12 caracteres"
+            >
+
+            <label for="confirmar-clave-respaldo">
+
+                Repetir contraseña (solo para exportar)
+
+            </label>
+
+            <input
+                type="password"
+                id="confirmar-clave-respaldo"
+                autocomplete="off"
+                placeholder="Repetir contraseña"
+            >
+
+            <button
+                id="exportar-respaldo"
+                class="boton-ajustes"
+                type="button">
+
+                Crear copia de seguridad
+
+            </button>
+
+            <a id="descargar-respaldo" hidden>
+
+                Descargar copia de seguridad
+
+            </a>
+
+            <hr class="separador-ajustes">
+
+            <label for="archivo-respaldo">
+
+                Seleccionar una copia de seguridad
+
+            </label>
+
+            <input
+                type="file"
+                id="archivo-respaldo"
+                accept=".json,application/json"
+            >
+
+            <button
+                id="restaurar-respaldo"
+                class="boton-ajustes"
+                type="button">
+
+                Restaurar registros y aprendizaje
+
+            </button>
+
+            <p id="mensaje-respaldo" role="status"></p>
+
+            <p class="nota-analisis">
+
+                La contraseña protege solamente el archivo
+                de respaldo. No se utiliza para entrar a Meceto.
+                Si la olvidas, no podremos recuperar esa copia.
+
+            </p>
+
+        </section>
+
+
+        <!-- ELIMINAR DATOS -->
+
+        <section>
+
+            <h2>Eliminar datos</h2>
+
+            <p>
+
+                Puedes eliminar todos los registros almacenados
+                en este dispositivo. Esta acción no se puede
+                deshacer sin una copia de seguridad.
+
+            </p>
+
+            <p class="aviso-ia">
+
+                El aprendizaje personalizado se conserva.
+                Si también deseas eliminarlo, utiliza la opción
+                correspondiente en Aprendizaje de Meceto.
+
+            </p>
+
+            <button
+                id="eliminar-registros"
+                class="boton-eliminar"
+                type="button">
+
+                Eliminar todos mis registros
+
+            </button>
+
+        </section>
+
+
+        <!-- PRIVACIDAD -->
+
+        <section>
+
+            <h2>Tu privacidad</h2>
+
+            <ul class="lista-privacidad">
+
+                <li>
+
+                    Información almacenada en este dispositivo.
+
+                </li>
+
+                <li>
+
+                    Sin cuentas de usuario ni contraseñas de acceso.
+
+                </li>
+
+                <li>
+
+                    Sin sincronización externa de los registros.
+
+                </li>
+
+                <li>
+
+                    Sin solicitar nombre, correo ni teléfono.
+
+                </li>
+
+                <li>
+
+                    El aprendizaje personalizado es voluntario
+                    y se almacena localmente.
+
+                </li>
+
+            </ul>
+
+            <p>
+
+                Cualquier persona con acceso a tu dispositivo
+                desbloqueado podría consultar tus registros.
+
+            </p>
+
+        </section>
+
+
+        <!-- INFORMACIÓN DE LA APLICACIÓN -->
+
+        <section>
+
+            <h2>Acerca de Meceto</h2>
+
+            <div class="info-ajustes">
+
+                <span>Versión</span>
+
+                <strong>0.9.1</strong>
+
+            </div>
+
+            <div class="info-ajustes">
+
+                <span>Base de datos</span>
+
+                <strong>IndexedDB</strong>
+
+            </div>
+
+            <div class="info-ajustes">
+
+                <span>Almacenamiento</span>
+
+                <strong>Local</strong>
+
+            </div>
+
+            <div class="info-ajustes">
+
+                <span>Modelo de inteligencia artificial</span>
+
+                <strong>1.1</strong>
+
+            </div>
+
+            <div class="info-ajustes">
+
+                <span>Emociones disponibles</span>
+
+                <strong>18</strong>
+
+            </div>
+
+            <div class="info-ajustes">
+
+                <span>Tipo de análisis</span>
+
+                <strong>Descriptivo, no clínico</strong>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         BARRA DE NAVEGACIÓN
+    ====================================== -->
+
+    <nav>
+
+        <button
+            id="nav-inicio"
+            type="button"
+            class="nav-activo">
+
+            Inicio
+
+        </button>
+
+        <button
+            id="nav-historial"
+            type="button">
+
+            Historial
+
+        </button>
+
+        <button
+            id="nav-resultados"
+            type="button">
+
+            Resultados
+
+        </button>
+
+        <button
+            id="nav-ajustes"
+            type="button">
+
+            Ajustes
+
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================
+         ARCHIVOS JAVASCRIPT
+    ====================================== -->
+
+    <script src="db.js?v=0.9.1"></script>
+
+    <script src="aprendizaje.js?v=0.9.1"></script>
+
+    <script src="ia.js?v=0.9.1"></script>
+
+    <script src="app.js?v=0.9.1"></script>
+
+    <script src="resultados.js?v=0.9.1"></script>
+
+    <script src="ajustes.js?v=0.9.1"></script>
+
+
+    <!-- REGISTRAR SERVICE WORKER -->
+
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker
+
+                    .register("./sw.js")
+
+                    .then(registro => {
+
+                        console.log(
+
+                            "Service Worker de Meceto registrado:",
+
+                            registro.scope
+                        );
+                    })
+
+                    .catch(error => {
+
+                        console.error(
+
+                            "Error al registrar Service Worker:",
+
+                            error
+                        );
+                    });
+
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>

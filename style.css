@@ -1,0 +1,1220 @@
+
+/* Configuración general */
+
+:root {
+    --fondo: #f0f8fc;
+    --tarjeta: #ffffff;
+    --principal: #3989b2;
+    --secundario: #dff3fc;
+    --texto: #304b5c;
+    --texto-suave: #657e8c;
+    --borde: #d5e8f2;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    padding-bottom: 100px;
+}
+
+/* Encabezado */
+
+header {
+    text-align: center;
+    padding: 35px 20px 25px;
+}
+
+header h1 {
+    font-size: 38px;
+    color: var(--principal);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: var(--texto-suave);
+    margin: 10px 0;
+}
+
+header span {
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+/* Contenido principal */
+
+main {
+    max-width: 600px;
+    margin: auto;
+    padding: 15px;
+}
+
+section {
+    background: var(--tarjeta);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+section p {
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+/* Cuadrícula de emociones */
+
+#emociones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.emocion {
+    background: var(--fondo);
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 14px 5px;
+    cursor: pointer;
+    color: var(--texto);
+}
+
+.emocion .emoji {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.emocion .nombre {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.emocion.activa {
+    background: var(--secundario);
+    border-color: var(--principal);
+}
+
+/* Escalas emocionales */
+
+.escala {
+    margin-bottom: 24px;
+}
+
+.escala label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.escala input {
+    width: 100%;
+    accent-color: var(--principal);
+}
+
+.valor {
+    color: var(--principal);
+    font-weight: bold;
+}
+
+/* Factores emocionales */
+
+#factores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.factor {
+    background: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.factor.activo {
+    background: var(--secundario);
+    border-color: var(--principal);
+    color: var(--principal);
+}
+
+/* Diario personal */
+
+textarea {
+    width: 100%;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+textarea:focus {
+    outline: 2px solid var(--principal);
+}
+
+/* Botón de guardado */
+
+#guardar {
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    padding: 17px;
+    background: var(--principal);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#guardar:active {
+    opacity: 0.8;
+}
+
+#mensaje {
+    text-align: center;
+    font-size: 14px;
+    color: #27835a;
+}
+
+/* Menú inferior */
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 12px 5px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--borde);
+    z-index: 100;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: var(--texto-suave);
+    font-size: 12px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+nav button:first-child {
+    color: var(--principal);
+    font-weight: bold;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 360px) {
+    section {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .emocion .nombre {
+        font-size: 11px;
+    }
+}
+/* Logo personalizado de Meceto */
+
+.logo-principal {
+    display: block;
+    width: 85%;
+    max-width: 340px;
+    height: auto;
+    margin: 0 auto 15px;
+}
+
+/* Campo de horas de sueño */
+
+#horas-sueno {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 16px;
+}
+
+/* Botón para omitir escalas */
+
+.omitir {
+    display: block;
+    margin: 6px 0 0 auto;
+    background: transparent;
+    border: none;
+    color: var(--texto-suave);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.valor {
+    font-size: 12px;
+}
+
+/* Bolitas emocionales de Meceto */
+
+.bola-emocional {
+    display: block;
+    width: 85%;
+    max-width: 95px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 0 auto 8px;
+    transition: transform 0.2s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.emocion {
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.emocion.activa .bola-emocional {
+    transform: scale(1.12);
+}
+
+.emocion.activa {
+    background: #dff3fc;
+    border-color: #3989b2;
+    box-shadow: 0 3px 10px rgba(57, 137, 178, 0.15);
+}
+
+.emocion .nombre {
+    display: block;
+    font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bola-emocional,
+    .emocion {
+        transition: none;
+    }
+}
+#guardar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* =====================================
+   MECETO 0.3 - HISTORIAL
+   ===================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Navegación */
+
+nav button:first-child {
+    color: var(--texto-suave);
+    font-weight: normal;
+}
+
+nav button.nav-activo {
+    color: var(--principal);
+    font-weight: bold;
+}
+
+/* Encabezado del calendario */
+
+.calendario-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.calendario-cabecera h3 {
+    margin: 0;
+    font-size: 17px;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+.calendario-cabecera button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    background: var(--secundario);
+    color: var(--principal);
+    cursor: pointer;
+}
+
+/* Cuadrícula del calendario */
+
+.dias-semana,
+#calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.dias-semana {
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+.dia-calendario {
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.dia-calendario.con-registros {
+    background: var(--secundario);
+    border-color: var(--borde);
+    font-weight: bold;
+}
+
+.dia-calendario.seleccionado {
+    background: var(--principal);
+    color: white;
+}
+
+.cantidad-registros {
+    display: block;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.leyenda-calendario {
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Tarjetas de registros */
+
+.tarjeta-registro {
+    background: var(--tarjeta);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.hora-registro {
+    color: var(--texto-suave);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.emociones-historial {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.emocion-historial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    width: 75px;
+    text-align: center;
+}
+
+.emocion-historial img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.datos-historial {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.dato-historial {
+    background: var(--fondo);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.dato-historial strong {
+    display: block;
+    color: var(--principal);
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+.diario-historial {
+    background: var(--fondo);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.factores-historial {
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.sin-registros {
+    padding: 30px 15px;
+    text-align: center;
+    color: var(--texto-suave);
+    background: var(--tarjeta);
+    border-radius: 20px;
+}
+
+
+/* =====================================
+   MECETO 0.4 - RESULTADOS
+   ===================================== */
+
+#pantalla-resultados select,
+#pantalla-resultados input[type="date"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#titulo-periodo {
+    font-size: 15px;
+    color: var(--principal);
+}
+
+#modo-demo {
+    accent-color: var(--principal);
+}
+
+#resumen-resultados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dato-resultado {
+    background: var(--fondo);
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.dato-resultado strong {
+    display: block;
+    color: var(--principal);
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.dato-resultado small {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.frecuencia-fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.frecuencia-fila img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.frecuencia-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.frecuencia-encabezado {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.frecuencia-barra {
+    height: 10px;
+    border-radius: 10px;
+    background: var(--fondo);
+    overflow: hidden;
+}
+
+.frecuencia-relleno {
+    height: 100%;
+    border-radius: 10px;
+    background: #9ed8ee;
+}
+
+#aviso-resultados {
+    text-align: center;
+    font-size: 12px;
+    color: var(--texto-suave);
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   MECETO 0.4.2 - GRÁFICOS
+   ===================================== */
+
+.contenedor-grafico {
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+#grafico-evolucion {
+    display: block;
+    height: 320px;
+    max-width: none;
+}
+
+.leyenda-grafico {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin: 15px 0;
+}
+
+.leyenda-grafico span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.leyenda-grafico i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.color-energia {
+    background: #3989b2;
+}
+
+.color-estres {
+    background: #e49a73;
+}
+
+.color-disfrute {
+    background: #69b69e;
+}
+
+#mensaje-grafico {
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   DÍAS DESTACADOS
+   ===================================== */
+
+.tarjeta-destacada {
+    background: var(--fondo);
+    border-left: 4px solid var(--principal);
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.tarjeta-destacada h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.tarjeta-destacada h4 {
+    font-size: 14px;
+}
+
+.tarjeta-destacada p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.destacado-estres {
+    border-left-color: #e49a73;
+    background: #fff4eb;
+}
+
+.destacado-dificultad {
+    border-left-color: #a9a0d4;
+    background: #f4f0fc;
+}
+
+.destacado-bienestar {
+    border-left-color: #69b69e;
+    background: #edf9f3;
+}
+
+.puntuacion-destacada {
+    display: block;
+    font-size: 28px;
+    color: var(--texto);
+    margin: 12px 0;
+}
+
+.tarjeta-destacada .diario-historial {
+    background: white;
+    margin-bottom: 8px;
+}
+
+
+/* =====================================
+   MECETO 0.4.3 - FACTORES ASOCIADOS
+   ===================================== */
+
+.tarjeta-factor {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--borde);
+    margin-bottom: 12px;
+}
+
+.factor-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.factor-encabezado span {
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.factor-barra {
+    height: 9px;
+    border-radius: 10px;
+    background: var(--fondo);
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.factor-relleno {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.factor-emociones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.factor-emocion-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--fondo);
+    padding: 6px 9px;
+    border-radius: 16px;
+    font-size: 11px;
+}
+
+.factor-emocion-etiqueta img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+
+/* =====================================
+   PATRONES EMOCIONALES
+   ===================================== */
+
+.tarjeta-patron {
+    background: var(--fondo);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.tarjeta-patron h3 {
+    color: var(--principal);
+    font-size: 16px;
+    margin-top: 0;
+}
+
+.tarjeta-patron p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.patron-valores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.patron-valor {
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 5px;
+}
+
+.patron-valor span {
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+.patron-valor strong {
+    display: block;
+    color: var(--principal);
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   PREGUNTAS DE REFLEXIÓN
+   ===================================== */
+
+.tarjeta-reflexion {
+    background: #edf6fc;
+    border-left: 3px solid #83cde8;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto);
+}
+
+.nota-analisis {
+    font-size: 11px !important;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+
+/* =====================================
+   MECETO 0.5.1 - AJUSTES
+   ===================================== */
+
+.ajustes-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dato-ajustes {
+    background: var(--fondo);
+    padding: 16px;
+    border-radius: 15px;
+}
+
+.dato-ajustes span {
+    display: block;
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+}
+
+.dato-ajustes strong {
+    font-size: 20px;
+    color: var(--principal);
+    overflow-wrap: anywhere;
+}
+
+.boton-ajustes {
+    width: 100%;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 13px;
+    margin: 8px 0;
+    background: var(--secundario);
+    color: var(--principal);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.boton-ajustes:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.lista-privacidad {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+.lista-privacidad li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.lista-privacidad li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #69b69e;
+    font-weight: bold;
+}
+
+.info-ajustes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.info-ajustes strong {
+    color: var(--principal);
+    text-align: right;
+}
+
+#mensaje-ajustes {
+    text-align: center;
+    font-size: 12px;
+    color: #27835a;
+}
+
+/* =====================================
+   MECETO 0.5.2 - COPIAS DE SEGURIDAD
+   ===================================== */
+
+#pantalla-ajustes input[type="password"],
+#pantalla-ajustes input[type="file"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 10px 0 15px;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#pantalla-ajustes label {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+#descargar-respaldo {
+    display: block;
+    background: var(--principal);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.separador-ajustes {
+    border: none;
+    border-top: 1px solid var(--borde);
+    margin: 25px 0;
+}
+
+.boton-eliminar {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e7b9b9;
+    border-radius: 12px;
+    background: #fff0f0;
+    color: #b43c3c;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.boton-eliminar:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#mensaje-respaldo {
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+/* Inteligencia artificial de Meceto */
+
+.boton-ia {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #c6e2ee;
+    border-radius: 14px;
+    background: #e2f2fa;
+    color: #3786a6;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.boton-ia:hover {
+    background: #d2eaf6;
+}
+
+.boton-ia:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.resultado-ia {
+    margin-top: 16px;
+    padding: 18px;
+    background: #f3f9fd;
+    border: 1px solid #d8e9f1;
+    border-radius: 18px;
+}
+
+.resultado-ia[hidden] {
+    display: none !important;
+}
+
+.resultado-ia h3 {
+    color: #3786a6;
+    font-size: 18px;
+    margin: 0 0 15px;
+}
+
+.ia-subtitulo {
+    font-size: 14px;
+    font-weight: 600;
+    color: #567485;
+    margin: 12px 0 8px;
+}
+
+.etiquetas-ia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiqueta-ia {
+    padding: 8px 14px;
+    background: #e3eff9;
+    color: #386780;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.ia-vacio {
+    font-size: 14px;
+    color: #78909c;
+}
+
+.aviso-ia {
+    font-size: 12px;
+    color: #78909c;
+    line-height: 1.5;
+    margin-top: 16px;
+}
+.consentimiento-ia {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #edf7fc;
+    border: 1px solid #d6e9f2;
+}
+
+.consentimiento-ia label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #456879;
+}
+
+.consentimiento-ia input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #3786a6;
+}
+
+.resultado-ia h4 {
+    font-size: 15px;
+    color: #456879;
+    margin: 16px 0 8px;
+}
+
+#contexto-ia {
+    font-size: 14px;
+    line-height: 1.6;
+}
+/* Ilustraciones emocionales de la IA */
+
+.emocion-ia-visual {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    padding: 8px 4px;
+    gap: 5px;
+}
+
+.emocion-ia-visual img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.emocion-ia-visual span {
+    font-size: 12px;
+    color: #456879;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.etiquetas-ia {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#aprendizaje-ia {
+    padding: 12px;
+    border-radius: 15px;
+    background: #e7f4ed;
+}
+/* Reflexión personalizada */
+
+.boton-reflexion {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: 1px solid #c5e3ef;
+    border-radius: 12px;
+    background: #e3f2fa;
+    color: #3786a6;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.boton-reflexion:hover {
+    background: #d1eaf5;
+}
+
+.boton-reflexion:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+/* Administración del aprendizaje */
+
+.estadisticas-aprendizaje {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.dato-aprendizaje {
+    padding: 18px 12px;
+    background: #edf7fc;
+    border: 1px solid #d7e9f1;
+    border-radius: 16px;
+}
+
+.dato-aprendizaje span {
+    display: block;
+    font-size: 13px;
+    color: #678393;
+    margin-bottom: 8px;
+}
+
+.dato-aprendizaje strong {
+    display: block;
+    font-size: 26px;
+    color: #3786a6;
+}
+
+.boton-borrar-ia {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #efd0d0;
+    border-radius: 12px;
+    background: #fceaea;
+    color: #b45353;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-borrar-ia:hover {
+    background: #f8dddd;
+}
